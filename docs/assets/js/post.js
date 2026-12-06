@@ -168,8 +168,8 @@
 
   function renderComments() {
     const box = document.getElementById('comments');
-    // Giscus 只能在 http/https 下工作，本地双击打开时隐藏评论区
-    if (!/^https?:$/.test(window.location.protocol)) {
+    // 评论只在线上才有意义：本地双击打开、或用管理工具在本机预览时，都隐藏评论区
+    if (!B.commentsAllowed(window.location.protocol, window.location.hostname)) {
       box.hidden = true;
       return;
     }

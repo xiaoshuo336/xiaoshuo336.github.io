@@ -843,6 +843,12 @@
 
   /* ---------------- Giscus 评论 ---------------- */
 
+  // 评论区只在正式网站上显示：本地双击打开（file://），或用管理工具在本机预览（127.0.0.1 / localhost），都隐藏
+  function commentsAllowed(protocol, hostname) {
+    if (!/^https?:$/.test(protocol)) return false;
+    return !/^(127\.0\.0\.1|localhost)$/.test(hostname);
+  }
+
   // 站点设置里四项参数齐全才加载评论
   function loadGiscus(container) {
     const g = SITE.giscus || {};
@@ -906,6 +912,7 @@
     categoryHue,
     observeReveal,
     initProgressBar,
+    commentsAllowed,
     loadGiscus,
     redrawStars: () => {
       if (starfieldRedraw) starfieldRedraw();

@@ -6,7 +6,7 @@ window.SITE = {
   "avatar": "assets/img/avatar.jpg",
   "heroImage": "",
   "postsPerPage": 8,
-  "defaultTheme": "dark",
+  "defaultTheme": "light",
   "effects": {
     "stars": true,
     "particles": true,
@@ -15,19 +15,15 @@ window.SITE = {
   "socials": [
     {
       "name": "GitHub",
-      "url": ""
+      "url": "https://github.com/xiaoshuo336/xiaoshuo336.github.io"
     },
     {
       "name": "B站",
-      "url": ""
+      "url": "https://space.bilibili.com/387270547?spm_id_from=333.337.0.0"
     },
     {
       "name": "邮箱",
-      "url": ""
-    },
-    {
-      "name": "微信",
-      "url": ""
+      "url": "3364779079@qq.com"
     }
   ],
   "giscus": {
