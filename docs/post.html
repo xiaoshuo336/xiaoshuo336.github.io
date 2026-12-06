@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文章 · NONE&amp;誰愛唔博客</title>
+  <meta name="description" content="">
+  <link rel="icon" href="assets/img/avatar.jpg">
+  <!-- 站点配置：必须先于主题脚本加载 -->
+  <script src="data/site.js"></script>
+  <script>
+    // 首屏立即应用主题，避免切换时闪白
+    (function () {
+      var t = 'dark';
+      try {
+        t = localStorage.getItem('blog-theme') || (window.SITE && window.SITE.defaultTheme) || 'dark';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+  <!-- 代码高亮主题：亮色模式下代码块也保持深色，所以只引一份 -->
+  <link rel="stylesheet" href="assets/js/lib/hljs-github-dark-dimmed.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <main class="container">
+    <header class="post-header" id="postHeader"></header>
+
+    <div class="post-layout">
+      <div class="post-main">
+        <article class="prose" id="postContent"></article>
+        <nav class="post-nav" id="postNav"></nav>
+        <section class="comments" id="comments"></section>
+      </div>
+      <aside class="toc" id="toc" hidden></aside>
+    </div>
+  </main>
+
+  <script src="data/posts.js"></script>
+  <script src="assets/js/lib/marked.min.js"></script>
+  <script src="assets/js/lib/highlight.min.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/search.js"></script>
+  <script src="assets/js/post.js"></script>
+</body>
+</html>

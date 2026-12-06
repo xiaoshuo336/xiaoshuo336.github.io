@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页面不存在 · NONE&amp;誰愛唔博客</title>
+  <meta name="description" content="页面不存在">
+  <link rel="icon" href="assets/img/avatar.jpg">
+  <!-- 站点配置：必须先于主题脚本加载 -->
+  <script src="data/site.js"></script>
+  <script>
+    // 首屏立即应用主题，避免切换时闪白
+    (function () {
+      var t = 'dark';
+      try {
+        t = localStorage.getItem('blog-theme') || (window.SITE && window.SITE.defaultTheme) || 'dark';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="">
+
+  <main class="notfound">
+    <div>
+      <div class="notfound-code gradient-text">404</div>
+      <p class="notfound-text">这片星空里什么都没有……你要找的页面可能被移走了。</p>
+      <a class="btn" href="index.html">返回首页</a>
+    </div>
+  </main>
+
+  <script src="data/posts.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/search.js"></script>
+</body>
+</html>

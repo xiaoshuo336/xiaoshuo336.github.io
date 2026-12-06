@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>归档 · NONE&amp;誰愛唔博客</title>
+  <meta name="description" content="全部文章的归档、分类与标签">
+  <link rel="icon" href="assets/img/avatar.jpg">
+  <!-- 站点配置：必须先于主题脚本加载 -->
+  <script src="data/site.js"></script>
+  <script>
+    // 首屏立即应用主题，避免切换时闪白
+    (function () {
+      var t = 'dark';
+      try {
+        t = localStorage.getItem('blog-theme') || (window.SITE && window.SITE.defaultTheme) || 'dark';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="archive">
+
+  <main class="container">
+    <div class="page-head">
+      <h1 class="page-title gradient-text">归档</h1>
+      <p class="page-desc" id="archiveDesc"></p>
+    </div>
+
+    <div class="stat-grid" id="statGrid"></div>
+
+    <div class="section-head">
+      <h2 class="section-title">分类</h2>
+    </div>
+    <div class="filter-bar" id="categoryBar"></div>
+
+    <div class="section-head">
+      <h2 class="section-title">标签</h2>
+      <span class="section-sub">点击分类或标签可以筛选下方的时间线</span>
+    </div>
+    <div class="tag-cloud" id="tagCloud"></div>
+
+    <div class="section-head mt">
+      <h2 class="section-title">时间线</h2>
+      <span class="section-sub" id="timelineCount"></span>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </main>
+
+  <script src="data/posts.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/search.js"></script>
+  <script src="assets/js/archive.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>作品 · NONE&amp;誰愛唔博客</title>
+  <meta name="description" content="图片与摄影作品">
+  <link rel="icon" href="assets/img/avatar.jpg">
+  <!-- 站点配置：必须先于主题脚本加载 -->
+  <script src="data/site.js"></script>
+  <script>
+    // 首屏立即应用主题，避免切换时闪白
+    (function () {
+      var t = 'dark';
+      try {
+        t = localStorage.getItem('blog-theme') || (window.SITE && window.SITE.defaultTheme) || 'dark';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="works">
+
+  <main class="container">
+    <div class="page-head">
+      <h1 class="page-title gradient-text">作品</h1>
+      <p class="page-desc" id="worksDesc"></p>
+    </div>
+
+    <div class="filter-bar" id="tagBar"></div>
+    <div class="works-grid" id="worksGrid"></div>
+  </main>
+
+  <script src="data/works.js"></script>
+  <script src="data/posts.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/search.js"></script>
+  <script src="assets/js/works.js"></script>
+</body>
+</html>

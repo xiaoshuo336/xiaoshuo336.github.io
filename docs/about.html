@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于 · NONE&amp;誰愛唔博客</title>
+  <meta name="description" content="关于我：个人介绍、技能、项目经历与联系方式">
+  <link rel="icon" href="assets/img/avatar.jpg">
+  <!-- 站点配置：必须先于主题脚本加载 -->
+  <script src="data/site.js"></script>
+  <script>
+    // 首屏立即应用主题，避免切换时闪白
+    (function () {
+      var t = 'dark';
+      try {
+        t = localStorage.getItem('blog-theme') || (window.SITE && window.SITE.defaultTheme) || 'dark';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/js/lib/hljs-github-dark-dimmed.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="about">
+
+  <main class="container">
+    <section class="about-hero">
+      <img class="about-avatar" id="aboutAvatar" src="assets/img/avatar.jpg" alt="头像">
+      <div class="about-info">
+        <h1 class="page-title about-name gradient-text" id="aboutName"></h1>
+        <p class="about-bio" id="aboutBio"></p>
+        <div class="about-social" id="aboutSocial"></div>
+      </div>
+    </section>
+
+    <div class="card about-card">
+      <div class="prose" id="aboutContent"></div>
+    </div>
+  </main>
+
+  <script src="data/about.js"></script>
+  <script src="data/posts.js"></script>
+  <script src="assets/js/lib/marked.min.js"></script>
+  <script src="assets/js/lib/highlight.min.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/search.js"></script>
+  <script src="assets/js/about.js"></script>
+</body>
+</html>

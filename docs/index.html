@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NONE&amp;誰愛唔博客</title>
+  <meta name="description" content="NONE&誰愛唔的个人博客：技术笔记、生活随笔、作品与关于我。">
+  <link rel="icon" href="assets/img/avatar.jpg">
+  <!-- 站点配置：必须先于主题脚本加载 -->
+  <script src="data/site.js"></script>
+  <script>
+    // 首屏立即应用主题，避免切换时闪白
+    (function () {
+      var t = 'dark';
+      try {
+        t = localStorage.getItem('blog-theme') || (window.SITE && window.SITE.defaultTheme) || 'dark';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="index">
+
+  <!-- 头图：星空 + 头像 + 博客名（内容由 home.js 从站点配置填充） -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <img class="hero-avatar" id="heroAvatar" src="assets/img/avatar.jpg" alt="头像">
+      <h1 class="hero-title gradient-text" id="heroTitle">NONE&amp;誰愛唔博客</h1>
+      <p class="hero-sub" id="heroSub"></p>
+      <div class="hero-chips" id="heroChips"></div>
+      <div class="hero-social" id="heroSocial"></div>
+    </div>
+    <a class="hero-scroll" href="#listSection">向下滚动</a>
+  </section>
+
+  <!-- 文章列表 -->
+  <main class="container main main-tight" id="listSection">
+    <div class="section-head">
+      <h2 class="section-title">最新文章</h2>
+      <span class="section-sub" id="postCount"></span>
+    </div>
+    <div class="filter-bar" id="filterBar"></div>
+    <div class="post-grid" id="postGrid"></div>
+    <div class="pager" id="pager"></div>
+  </main>
+
+  <script src="data/posts.js"></script>
+  <script src="assets/js/lib/highlight.min.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/search.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>
