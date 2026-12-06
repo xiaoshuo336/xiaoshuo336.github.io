@@ -27,10 +27,10 @@ window.SITE = {
     }
   ],
   "giscus": {
-    "repo": "",
-    "repoId": "",
+    "repo": "xiaoshuo336/xiaoshuo336.github.io",
+    "repoId": "R_kgDOWIfOYA",
     "category": "Announcements",
-    "categoryId": ""
+    "categoryId": "DIC_kwDOWIfOYM4DMx37"
   },
   "footerText": "由 NONE&誰愛唔 用 ♡ 与代码搭建"
 };
