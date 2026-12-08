@@ -122,6 +122,11 @@ img {
   max-width: 100%;
 }
 
+/* hidden 属性要真的隐藏：有些类设置了 display（flex / grid），不写这条会把它盖掉 */
+[hidden] {
+  display: none !important;
+}
+
 button {
   font-family: inherit;
 }
@@ -161,11 +166,6 @@ button {
 .main {
   padding-top: calc(var(--nav-h) + 36px);
   min-height: 60vh;
-}
-
-/* 首页：列表紧跟在头图后面，不需要给导航栏留空 */
-.main-tight {
-  padding-top: 36px;
 }
 
 .gradient-text {
@@ -543,12 +543,23 @@ a.tag:hover,
   animation: blink 1s steps(1) infinite;
 }
 
+/* 门面上的三个入口按钮：文章 / 作品 / 关于我 */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+  animation: fadeInUp 0.8s 0.25s ease both;
+}
+
+/* 分类小按钮，点了进入文章页的对应分类 */
 .hero-chips {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  margin-top: 28px;
+  margin-top: 20px;
   animation: fadeInUp 0.8s 0.3s ease both;
 }
 
@@ -569,31 +580,7 @@ a.tag:hover,
   height: 20px;
 }
 
-.hero-scroll {
-  position: absolute;
-  left: 50%;
-  bottom: 26px;
-  transform: translateX(-50%);
-  color: var(--text-3);
-  font-size: 12px;
-  letter-spacing: 3px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  animation: bounceDown 2s ease-in-out infinite;
-}
-
-.hero-scroll::after {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(45deg);
-}
-
-/* ---------- 6. 首页文章列表 ---------- */
+/* ---------- 6. 区块标题（归档页的分类 / 标签 / 时间线在用）+ 筛选条 ---------- */
 .section-head {
   display: flex;
   align-items: baseline;
@@ -1455,6 +1442,316 @@ a.tag:hover,
   color: #c7cdf0;
 }
 
+/* 程序 / 视频 / 链接类卡片（2026年12月7日）：封面 + 类型角标 + 常显的信息区。
+   图片类沿用上面的样子。这类作品光看图看不出是什么，所以说明不藏在悬停里 */
+.work-card {
+  cursor: pointer;
+}
+
+.work-card-media {
+  position: relative;
+  display: block;
+}
+
+.work-card-media img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* 没有封面时的占位块：渐变底 + 图标和类型名 */
+.work-placeholder {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  aspect-ratio: 16 / 9;
+  padding: 18px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+
+.work-placeholder svg {
+  width: 40px;
+  height: 40px;
+  opacity: 0.92;
+}
+
+.work-placeholder span {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.work-badge,
+.work-ext {
+  position: absolute;
+  top: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #fff;
+  background: rgba(6, 9, 28, 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.work-badge {
+  left: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.work-ext {
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+.work-badge svg,
+.work-ext svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* 视频卡片封面中央的播放按钮 */
+.work-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(var(--primary-rgb), 0.88);
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.18);
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s ease;
+}
+
+.work-card:hover .work-play {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.work-play svg {
+  width: 26px;
+  height: 26px;
+  margin-left: 3px;
+}
+
+.work-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 15px;
+}
+
+.work-card-info strong {
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+.work-card-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.work-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.work-card-hint {
+  color: var(--primary-strong);
+  white-space: nowrap;
+}
+
+/* ---------- 10之二. 作品详情页（work.html）：封面 / 视频、介绍、截图、下载 ---------- */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.back-link:hover {
+  color: var(--primary-strong);
+}
+
+.work-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.work-detail-media img {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--card-border);
+}
+
+.video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  border: 1px solid var(--card-border);
+  overflow: hidden;
+  background: #000;
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+video.video-file {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  border: 1px solid var(--card-border);
+  background: #000;
+}
+
+.work-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.work-type-badge svg {
+  width: 13px;
+  height: 13px;
+}
+
+.work-detail-title {
+  margin: 14px 0 0;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.work-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 12px;
+  font-size: 13.5px;
+  color: var(--text-3);
+}
+
+.work-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.work-meta svg {
+  width: 14px;
+  height: 14px;
+}
+
+.work-detail-desc {
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text-2);
+}
+
+.work-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.work-tags:empty {
+  display: none;
+}
+
+.work-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.work-actions .btn {
+  padding: 10px 20px;
+  font-size: 14.5px;
+}
+
+.work-actions .btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 截图画廊：点开放大 */
+.work-shots {
+  margin-top: 48px;
+}
+
+.work-shots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.work-shots-grid button {
+  padding: 0;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: none;
+  cursor: zoom-in;
+}
+
+.work-shots-grid img {
+  display: block;
+  width: 100%;
+}
+
+.work-detail-body {
+  margin-top: 48px;
+}
+
+@media (max-width: 860px) {
+  .work-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
 /* 灯箱 */
 .lightbox {
   position: fixed;
@@ -1765,6 +2062,26 @@ a.tag:hover,
   font-size: 13.5px;
   color: var(--text-3);
   background: linear-gradient(transparent, rgba(var(--primary-rgb), 0.07));
+}
+
+/* 首页只有门面：撑满一屏，页脚贴在屏幕底部（导航栏是悬浮的，不占这里的高度）。
+   必须写在 .hero / .footer 的基础样式后面——优先级相同时，后写的才生效 */
+body[data-page="index"] {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh; /* 手机浏览器的地址栏会占掉一截，svh 才是真正看得见的高度 */
+}
+
+body[data-page="index"] .hero-full {
+  flex: 1;
+  min-height: 0;
+}
+
+/* 页脚的大留白是为了和上方的文章列表隔开，首页用不着 */
+body[data-page="index"] .footer {
+  margin-top: 0;
+  padding-bottom: 36px;
 }
 
 .footer a {

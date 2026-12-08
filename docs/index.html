@@ -22,31 +22,20 @@
 </head>
 <body data-page="index">
 
-  <!-- 头图：星空 + 头像 + 博客名（内容由 home.js 从站点配置填充） -->
-  <section class="hero" id="hero">
+  <!-- 门面：星空 + 头像 + 博客名 + 入口按钮（内容由 home.js 从站点配置填充）。
+       文章列表在 posts.html（2026年12月7日 从这一页搬了过去） -->
+  <section class="hero hero-full" id="hero">
     <div class="hero-inner">
       <img class="hero-avatar" id="heroAvatar" src="assets/img/avatar.jpg" alt="头像">
       <h1 class="hero-title gradient-text" id="heroTitle">NONE&amp;誰愛唔博客</h1>
       <p class="hero-sub" id="heroSub"></p>
+      <div class="hero-actions" id="heroActions"></div>
       <div class="hero-chips" id="heroChips"></div>
       <div class="hero-social" id="heroSocial"></div>
     </div>
-    <a class="hero-scroll" href="#listSection">向下滚动</a>
   </section>
 
-  <!-- 文章列表 -->
-  <main class="container main main-tight" id="listSection">
-    <div class="section-head">
-      <h2 class="section-title">最新文章</h2>
-      <span class="section-sub" id="postCount"></span>
-    </div>
-    <div class="filter-bar" id="filterBar"></div>
-    <div class="post-grid" id="postGrid"></div>
-    <div class="pager" id="pager"></div>
-  </main>
-
   <script src="data/posts.js"></script>
-  <script src="assets/js/lib/highlight.min.js"></script>
   <script src="assets/js/common.js"></script>
   <script src="assets/js/search.js"></script>
   <script src="assets/js/home.js"></script>

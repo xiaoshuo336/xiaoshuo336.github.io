@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文章 · NONE&amp;誰愛唔博客</title>
+  <meta name="description" content="全部文章：技术笔记与生活随笔，可按分类和标签筛选。">
+  <link rel="icon" href="assets/img/avatar.jpg">
+  <!-- 站点配置：必须先于主题脚本加载 -->
+  <script src="data/site.js"></script>
+  <script>
+    // 首屏立即应用主题，避免切换时闪白
+    (function () {
+      var t = 'dark';
+      try {
+        t = localStorage.getItem('blog-theme') || (window.SITE && window.SITE.defaultTheme) || 'dark';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="posts">
+
+  <!-- 文章列表：2026年12月7日 从首页搬到这一页，首页只留门面 -->
+  <main class="container">
+    <div class="page-head">
+      <h1 class="page-title gradient-text">文章</h1>
+      <p class="page-desc" id="postCount"></p>
+    </div>
+
+    <div class="filter-bar" id="filterBar"></div>
+    <div class="post-grid" id="postGrid"></div>
+    <div class="pager" id="pager"></div>
+  </main>
+
+  <script src="data/posts.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/search.js"></script>
+  <script src="assets/js/posts.js"></script>
+</body>
+</html>

@@ -14,12 +14,12 @@
     const tags = (post.tags || [])
       .map(
         (t) =>
-          '<a class="tag" href="index.html?tag=' + encodeURIComponent(t) + '">' + B.escapeHtml(t) + '</a>'
+          '<a class="tag" href="posts.html?tag=' + encodeURIComponent(t) + '">' + B.escapeHtml(t) + '</a>'
       )
       .join('');
     document.getElementById('postHeader').innerHTML =
       '<div class="post-header-tags">' +
-      '<a class="badge-cat" href="index.html?category=' +
+      '<a class="badge-cat" href="posts.html?category=' +
       encodeURIComponent(post.category || '') +
       '">' +
       B.escapeHtml(post.category || '未分类') +

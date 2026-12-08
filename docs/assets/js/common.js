@@ -119,6 +119,12 @@
     list: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',
     sparkles: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/>',
     copy: '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    // 作品页用到的图标（2026年12月7日 作品分类型时加的）
+    image: '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
+    code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+    play: '<polygon points="5 3 19 12 5 21 5 3"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+    box: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>',
   };
 
   function icon(name, cls) {
@@ -171,6 +177,7 @@
 
   const NAV_LINKS = [
     { page: 'index', href: 'index.html', text: '首页' },
+    { page: 'posts', href: 'posts.html', text: '文章' },
     { page: 'archive', href: 'archive.html', text: '归档' },
     { page: 'works', href: 'works.html', text: '作品' },
     { page: 'about', href: 'about.html', text: '关于' },
@@ -754,6 +761,63 @@
     });
   }
 
+  /* ---------------- 作品（2026年12月7日：从只有图片扩展成四种类型） ---------------- */
+
+  // 作品的四种类型。以前的数据没有 type 字段，都是图片
+  const WORK_TYPES = {
+    image: { name: '图片', icon: 'image' },
+    app: { name: '程序', icon: 'code' },
+    video: { name: '视频', icon: 'play' },
+    link: { name: '链接', icon: 'link' },
+  };
+
+  function workType(work) {
+    return work && WORK_TYPES[work.type] ? work.type : 'image';
+  }
+
+  // 封面图。以前图片类作品把图存在 src 字段里，没有 cover 的旧数据要认得
+  function workCover(work) {
+    return (work && (work.cover || work.src)) || '';
+  }
+
+  // 在作品页点一件作品会去哪儿：图片在当前页放大（href 为空），
+  // 程序和视频进详情页，链接直接在新标签页打开目标网址
+  function workTarget(work) {
+    const type = workType(work);
+    if (type === 'image') return { href: '', external: false };
+    if (type === 'link' && work.link) return { href: work.link, external: true };
+    return { href: 'work.html?id=' + encodeURIComponent(work.id), external: false };
+  }
+
+  // 文件大小：字节数 → "12.3 MB"
+  function formatSize(bytes) {
+    const n = Number(bytes);
+    if (!n || n < 0 || !isFinite(n)) return '';
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+    if (n < 1024 * 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + ' MB';
+    return (n / 1024 / 1024 / 1024).toFixed(2) + ' GB';
+  }
+
+  // 视频地址 → 能直接嵌进页面的播放器（认得 B 站、YouTube 和常见的视频文件）。
+  // 认不得的返回空字符串，页面上只给"去原站观看"的按钮。
+  // 这里写完整的 https：协议相对地址（// 开头）在本地直接打开文件时会指错地方
+  function embedVideo(url) {
+    const s = String(url || '').trim();
+    const frame = (src) =>
+      '<div class="video-frame"><iframe src="' +
+      escapeHtml(src) +
+      '" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" referrerpolicy="no-referrer"></iframe></div>';
+    const bili = /bilibili\.com\/video\/(BV[0-9A-Za-z]+)/i.exec(s);
+    if (bili) return frame('https://player.bilibili.com/player.html?bvid=' + bili[1] + '&autoplay=0');
+    const youtube = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([0-9A-Za-z_-]{6,})/.exec(s);
+    if (youtube) return frame('https://www.youtube.com/embed/' + youtube[1]);
+    if (/\.(mp4|webm|ogg|mov)([?#].*)?$/i.test(s)) {
+      return '<video class="video-file" src="' + escapeHtml(s) + '" controls playsinline preload="metadata"></video>';
+    }
+    return '';
+  }
+
   /* ---------------- 文章卡片 ---------------- */
 
   // 按分类名生成固定的色相，让同类文章的占位封面颜色一致
@@ -779,7 +843,7 @@
 
   function postCard(post) {
     const tags = (post.tags || [])
-      .map((t) => '<a class="tag" href="index.html?tag=' + encodeURIComponent(t) + '">' + escapeHtml(t) + '</a>')
+      .map((t) => '<a class="tag" href="posts.html?tag=' + encodeURIComponent(t) + '">' + escapeHtml(t) + '</a>')
       .join('');
     // 外层不能再用 <a>：卡片里的标签本身是链接，<a> 嵌套会被浏览器提前闭合而拆散结构。
     // 改用 article + 标题上的"拉伸链接"（.post-link::after 铺满整张卡片）来实现整卡可点。
@@ -909,6 +973,12 @@
     highlightCode,
     postCard,
     coverHtml,
+    WORK_TYPES,
+    workType,
+    workCover,
+    workTarget,
+    formatSize,
+    embedVideo,
     categoryHue,
     observeReveal,
     initProgressBar,

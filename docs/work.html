@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>作品 · NONE&amp;誰愛唔博客</title>
+  <meta name="description" content="作品详情：介绍、截图与下载。">
+  <link rel="icon" href="assets/img/avatar.jpg">
+  <!-- 站点配置：必须先于主题脚本加载 -->
+  <script src="data/site.js"></script>
+  <script>
+    // 首屏立即应用主题，避免切换时闪白
+    (function () {
+      var t = 'dark';
+      try {
+        t = localStorage.getItem('blog-theme') || (window.SITE && window.SITE.defaultTheme) || 'dark';
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<!-- 导航栏里仍然高亮"作品"，所以 data-page 写的是 works -->
+<body data-page="works">
+
+  <!-- 作品详情：程序 / 视频类作品点进来的页面。地址要带编号（work.html?id=…），
+       和文章页一样，直接双击打开会提示"作品不存在" -->
+  <main class="container main">
+    <div class="work-detail" id="workDetail">
+      <a class="back-link" href="works.html" id="backLink">← 返回作品</a>
+      <div class="work-detail-grid">
+        <div class="work-detail-media" id="workMedia"></div>
+        <div class="work-detail-side">
+          <span class="work-type-badge" id="workType"></span>
+          <h1 class="work-detail-title gradient-text" id="workTitle"></h1>
+          <div class="work-meta" id="workMeta"></div>
+          <p class="work-detail-desc" id="workDesc"></p>
+          <div class="work-tags" id="workTags"></div>
+          <div class="work-actions" id="workActions"></div>
+        </div>
+      </div>
+
+      <section class="work-shots" id="workShots" hidden>
+        <h2 class="section-title">截图</h2>
+        <div class="work-shots-grid" id="workShotsGrid"></div>
+      </section>
+
+      <article class="prose work-detail-body" id="workBody"></article>
+    </div>
+
+    <div class="empty-tip" id="workMissing" hidden>
+      <p></p>
+      <p><a class="btn" href="works.html">去作品页看看</a></p>
+    </div>
+  </main>
+
+  <script src="data/works.js"></script>
+  <script src="data/posts.js"></script>
+  <script src="assets/js/lib/marked.min.js"></script>
+  <script src="assets/js/lib/highlight.min.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/search.js"></script>
+  <script src="assets/js/work.js"></script>
+</body>
+</html>
